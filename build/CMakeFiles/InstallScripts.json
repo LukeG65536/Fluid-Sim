@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/duffy/CS/Fluid-Sim/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

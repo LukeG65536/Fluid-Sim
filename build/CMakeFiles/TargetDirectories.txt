@@ -1,0 +1,3 @@
+/home/duffy/CS/Fluid-Sim/build/CMakeFiles/sim.dir
+/home/duffy/CS/Fluid-Sim/build/CMakeFiles/edit_cache.dir
+/home/duffy/CS/Fluid-Sim/build/CMakeFiles/rebuild_cache.dir
