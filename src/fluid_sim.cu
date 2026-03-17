@@ -114,8 +114,8 @@ __global__ void write_next_frame(
     if (solid[idx]) return;
 
 
-    // d_img[idx * 3 + 0] = dye[idx + num_pixels * 0] * 255;
-    // d_img[idx * 3 + 1] = dye[idx + num_pixels * 1] * 255;
+    d_img[idx * 3 + 0] = dye[idx + num_pixels * 2] * 255;
+    d_img[idx * 3 + 1] = dye[idx + num_pixels * 2] * 255;
     d_img[idx * 3 + 2] = dye[idx + num_pixels * 2] * 255;
 
     
@@ -158,23 +158,29 @@ __global__ void init_grid_properties(
     // solid[idx_at(x, y, width)] = (x == 0 || x == width - 1 || y == 0 || y==height - 1);
     // solid[idx_at(x, y, width)] = false;
     
-    solid[idx_at(x, y, width)] = (y == 0 || y == height - 1);
+    // solid[idx_at(x, y, width)] = (y == 0 || y == height - 1);
 
-    x_norm += .4;
+    x_norm += .5;
 
-    if ((x_norm * x_norm + y_norm * y_norm) < .07) solid[idx] = true;
+    // if ((x_norm * x_norm + y_norm * y_norm) < .07) solid[idx] = true;
+
+    if(is_in_rect(x, y, width/4, height/2 + 50, 150, 30)) solid[idx] = true;
+    if(is_in_rect(x, y, width/4, height/2 - 50, 150, 30)) solid[idx] = true;
+    // if(is_in_rect(x, y, 3*width/4, height/2, 30, 100)) solid[idx] = true;
+    if(is_in_circle(x, y, width/2, height/2, 40.f)) solid[idx] = true;
+
 
     temp[idx_at(x, y, width)] = 0;
 
     float WIND = 20.0f;
-    u[idx_at(x,     y, width+1)] = WIND;
+    u[idx_at(x + 0, y, width+1)] = WIND;
     u[idx_at(x + 1, y, width+1)] = WIND;
-    v[idx_at(x, y,     width)]   = 0;
-    v[idx_at(x, y + 1, width)]   = 0;
+    v[idx_at(x, y + 0, width)] = 0;
+    v[idx_at(x, y + 1, width)] = 0;
 
     // Horizontal streaklines for visualization
     float stripe = (float)(y % (height/2)) / (height/2);
-    dye[idx + num_pixels*0] = stripe;
+    dye[idx + num_pixels*0] = 0;
     dye[idx + num_pixels*1] = 0;
     dye[idx + num_pixels*2] = 1.0f - stripe;
     // dye[idx + num_pixels*0] = 0;
@@ -199,8 +205,8 @@ __global__ void enforce_wind_tunnel_bc(
         u[idx_at(0, y, width+1)] = wind_speed;
         u[idx_at(1, y, width+1)] = wind_speed;
         float stripe = (float)(y % (height/2)) / (height/2);
-        dye[idx + num_pixels*0] = stripe;
-        dye[idx + num_pixels*1] = 0;
+        dye[idx + num_pixels*0] = 1.0f - stripe;
+        dye[idx + num_pixels*1] = 1.0f - stripe;
         dye[idx + num_pixels*2] = 1.0f - stripe;
     }
 

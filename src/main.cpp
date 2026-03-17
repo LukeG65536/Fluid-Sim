@@ -8,7 +8,7 @@
 // #define WINDOW_WIDTH 1920
 // #define WINDOW_HEIGHT 1080
 const int TARGET_FPS = 30;
-const int PHYSICS_UPDATES_PER_FRAME = 6;
+const int PHYSICS_UPDATES_PER_FRAME = 7;
 const float GAME_SPEED_MULTI = 10.0f;
 const int FRAME_DELAY = 1000 / TARGET_FPS;
 float dt = GAME_SPEED_MULTI/((float)(TARGET_FPS*PHYSICS_UPDATES_PER_FRAME));
@@ -18,7 +18,6 @@ void destroy_window();
 void process_input();
 void render_frame();
 void init_vars();
-// void render_img(unsigned char *img);
 
 int num_pixels = WINDOW_HEIGHT * WINDOW_WIDTH;
 
@@ -47,8 +46,9 @@ int main(int argc, char *argv[]) {
     int frameTime;
 
     while(is_running){
-        char num;
-        // std::cin >> num;
+        char c;
+        // std::cin >> c;
+        
         frameStart = SDL_GetTicks();
         
         process_input();
@@ -58,7 +58,7 @@ int main(int argc, char *argv[]) {
         if (FRAME_DELAY > frameTime) {
             SDL_Delay(FRAME_DELAY - frameTime);
         } else{
-            std::cout << "not max fps\n";
+            std::cout << "not max fps :(\n";
         }
     }
 
@@ -77,11 +77,6 @@ void init_vars(){
 
     raw_img = (unsigned char*) malloc(sizeof(unsigned char) * num_pixels * 3);
 
-    for (int i = 0; i < num_pixels; i++){
-        raw_img[3*i] = 255;
-        raw_img[3*i+1] = 255;
-        raw_img[3*i+2] = 255;
-    }
 
     cuda_renderer = new CudaRenderer (WINDOW_WIDTH, WINDOW_HEIGHT);
 }

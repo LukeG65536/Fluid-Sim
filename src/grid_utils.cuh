@@ -3,6 +3,24 @@ __device__ __forceinline__ int idx_at(int x, int y, int width)
     return y * width + x;
 }
 
+__device__ __forceinline__ bool is_in_circle(int x, int y, int cir_x, int cir_y, float rad){
+    float dx = cir_x - x;
+    float dy = cir_y - y;
+
+    float rad_squared = dx * dx + dy * dy;
+    if(rad_squared <= rad * rad) return true;
+    return false;
+}
+
+__device__ __forceinline__ bool is_in_rect(int x, int y, int r_x, int r_y, int r_width, int r_height){
+    r_width = r_width/2;
+    r_height = r_height/2;
+    int x1 = r_x - r_width;
+    int x2 = r_x + r_width;
+    int y1 = r_y - r_height;
+    int y2 = r_y + r_height;
+    return (x1 < x && x < x2) && (y1 < y && y < y2);
+}
 
 __device__ __forceinline__ float sample_grid(float *grid, int width, int height, float x, float y){
     x = fmaxf(0.0f, fminf(x, width  - 1.001f));
